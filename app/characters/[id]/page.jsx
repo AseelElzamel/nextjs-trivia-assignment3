@@ -1,7 +1,7 @@
 import Character from "../../../components/Character";
 
 export async function generateStaticParams() {
-  const res = await fetch("https://rickandmortyapi.com/api/character");
+  const res = await fetch("http://localhost:3000/api/characters");
   const data = await res.json();
 
   return data.results.map((char) => ({
@@ -10,7 +10,7 @@ export async function generateStaticParams() {
 }
 
 async function getCharacter(id) {
-  const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`);
+  const response = await fetch(`http://localhost:3000/api/characters/${id}`);
   return response.json();
 }
 
